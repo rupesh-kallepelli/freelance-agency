@@ -1,6 +1,6 @@
 # AI software freelancing agency for Claude Code
 
-Eight Claude Code agents that work as a small custom software company for clients in India and abroad. They find posted software projects and businesses that need software, never jobs, qualify leads, draft outreach, gather requirements, estimate, write proposals, design, build, test, and prepare deployment, handover and maintenance. You are the owner. They prepare the work, and you approve anything that reaches a client, costs money or cannot be undone.
+Eight Claude Code agents that work as a small custom software company for clients in India and abroad. They find local businesses that need software, then posted software projects, never jobs. They qualify leads, draft outreach, gather requirements, estimate, write proposals, design, build, test, and prepare deployment, handover and maintenance. You are the owner. They prepare the work, and you approve anything that reaches a client, costs money or cannot be undone.
 
 There is no app, server or database. It is a folder of Claude Code configuration, Markdown, JSON and a few Python scripts.
 
