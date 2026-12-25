@@ -1,0 +1,20 @@
+# Client and lead data is confidential and stays off git. Back it up separately.
+business/**
+!business/**/
+!business/**/.gitkeep
+# Each client project is its own git repository.
+projects/*
+!projects/.gitkeep
+logs/*
+!logs/.gitkeep
+reports/*
+!reports/.gitkeep
+# Your rates and address.
+config/agency.json
+.env
+.env.*
+!.env.example
+credentials/
+.claude/settings.local.json
+__pycache__/
+*.tmp

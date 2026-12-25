@@ -1,0 +1,7 @@
+{
+  "business_potential": { "score": 4, "evidence": "Second shop opening in March 2027 (news page)" },
+  "urgency": { "score": 4, "evidence": "Opening date in March 2027 and a two-hour phone window (news and orders pages)" },
+  "budget_indicators": { "score": 3, "evidence": "Investing in a second shop (news page)" },
+  "technical_opportunity": { "score": 4, "evidence": "Phone-only orders and PDF menu (orders and menu pages)" },
+  "conversion_likelihood": { "score": 3, "evidence": "Published enquiry address (contact page)" }
+}

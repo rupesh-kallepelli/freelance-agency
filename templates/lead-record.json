@@ -1,0 +1,18 @@
+[
+  {
+    "business_name": "",
+    "location": "",
+    "industry": "",
+    "website": "",
+    "no_website_evidence": "",
+    "facts": [
+      { "statement": "", "source": "https://", "checked_on": "YYYY-MM-DD" }
+    ],
+    "assumptions": [""],
+    "opportunity": "",
+    "contacts": [
+      { "type": "email | phone | form", "value": "", "role": "", "source": "https://" }
+    ],
+    "unknowns": [""]
+  }
+]

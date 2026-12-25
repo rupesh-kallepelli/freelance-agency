@@ -1,0 +1,12 @@
+{
+  "_help": "Each criterion is scored 0-5. A score above 1 needs evidence with a source.",
+  "weights": {
+    "business_potential": 25,
+    "urgency": 15,
+    "budget_indicators": 20,
+    "technical_opportunity": 25,
+    "conversion_likelihood": 15
+  },
+  "qualified_at": 65,
+  "nurture_at": 45
+}

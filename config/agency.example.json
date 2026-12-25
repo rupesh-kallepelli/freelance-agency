@@ -1,0 +1,15 @@
+{
+  "_help": "Copied to config/agency.json, which stays off git. The owner fills that copy in. Agents must ask when a value is null, never guess it.",
+  "agency_name": null,
+  "sender_identity": null,
+  "postal_address": null,
+  "currency": null,
+  "hourly_rate": null,
+  "minimum_project_price": null,
+  "deposit_percent": null,
+  "target_regions": [],
+  "target_industries": [],
+  "services": ["websites", "web applications", "mobile apps", "automation", "integrations", "custom software"],
+  "monthly_tool_budget": 0,
+  "max_followups": 2
+}

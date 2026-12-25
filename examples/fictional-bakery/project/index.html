@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Pre-order | Example Crumb Bakery (fictional)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="shop">Example Crumb Bakery</p>
+    <h1>Order bread at any hour</h1>
+    <p>We bake to order with two full days of notice. Closed Mondays. Pay in the shop.</p>
+  </header>
+  <form id="order" novalidate>
+    <fieldset>
+      <legend>Your bread</legend>
+      <div id="menu"></div>
+      <p class="total">Total <output id="total">$0.00</output></p>
+    </fieldset>
+    <fieldset>
+      <legend>Your pickup</legend>
+      <label for="date">Pickup day</label>
+      <input id="date" name="date" type="date" aria-describedby="date-error">
+      <p class="error" id="date-error"></p>
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="name-error">
+      <p class="error" id="name-error"></p>
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="phone-error">
+      <p class="error" id="phone-error"></p>
+    </fieldset>
+    <button type="submit">Prepare my order</button>
+  </form>
+  <section id="result" aria-labelledby="result-title" hidden>
+    <h2 id="result-title" tabindex="-1">One step left: send it to us</h2>
+    <p>Your order counts once you send this email. No mail app? Copy the text, or call the shop.</p>
+    <pre id="text"></pre>
+    <a id="send" class="button">Open in my mail app</a>
+  </section>
+  <noscript>This page needs JavaScript. Please call the shop to order.</noscript>
+</main>
+<script src="order.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
