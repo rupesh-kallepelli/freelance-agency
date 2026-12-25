@@ -169,10 +169,16 @@ class EndToEnd(unittest.TestCase):
         self.assertIn(SLUG, report)
         self.assertIn("rate_cards.india.hourly_rate", report)
 
+    def test_a_job_is_not_a_lead(self):
+        job = json.loads((self.sample / "research.json").read_text(encoding="utf-8"))[:1]
+        job[0]["lead_type"] = "job"
+        out = self.ok("lead", "import", self.a.write("business/leads/research/job.json", json.dumps(job)))
+        self.assertIn("jobs and staffing roles are not leads", out)
+
     def test_parallel_imports_keep_every_lead(self):
         jobs = []
         for n in range(8):
-            lead = [{"business_name": f"Shop {n} (FICTIONAL)", "country": "Sampleland", "location": "Sampleton", "industry": "x", "description": "x", "problem": "x",
+            lead = [{"lead_type": "posted_project", "business_name": f"Shop {n} (FICTIONAL)", "country": "Sampleland", "location": "Sampleton", "industry": "x", "description": "x", "problem": "x",
                      "confidence": "low", "researched_on": "2026-12-25", "website": f"https://shop{n}.example", "proposed_solution": "x",
                      "facts": [{"statement": "x", "source": "https://x.example", "checked_on": "2026-12-25"}]}]
             path = self.a.write(f"business/leads/research/{n}.json", json.dumps(lead))

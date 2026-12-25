@@ -67,6 +67,8 @@ def lead_errors(lead: dict) -> list[str]:
     errors = [f"missing {k}" for k in ("business_name", "country", "location", "industry", "description", "problem", "proposed_solution", "researched_on") if not lead.get(k)]
     if not lead.get("website") and not lead.get("no_website_evidence"):
         errors.append("needs a website, or no_website_evidence saying how its absence was checked")
+    if lead.get("lead_type") not in {"posted_project", "business_need"}:
+        errors.append("lead_type must be posted_project or business_need; jobs and staffing roles are not leads")
     if lead.get("confidence") not in {"low", "medium", "high"}:
         errors.append("confidence must be low, medium or high")
     facts = lead.get("facts") or []

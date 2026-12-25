@@ -1,5 +1,6 @@
 [
   {
+    "lead_type": "business_need",
     "business_name": "Example Crumb Bakery (FICTIONAL)",
     "location": "Sampleton",
     "industry": "Bakery",
@@ -46,6 +47,7 @@
     "proposed_solution": "A simple pre-order page that works at any hour and replaces the PDF menu."
   },
   {
+    "lead_type": "business_need",
     "business_name": "Example Crumb Bakery Ltd (FICTIONAL)",
     "location": "Sampleton",
     "website": "https://www.crumb-bakery.example/home",
@@ -66,6 +68,7 @@
     "proposed_solution": "Duplicate"
   },
   {
+    "lead_type": "business_need",
     "business_name": "Unsourced Shop (FICTIONAL)",
     "location": "Sampleton",
     "website": "https://unsourced-shop.example",
