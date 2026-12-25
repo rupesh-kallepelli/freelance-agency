@@ -9,6 +9,7 @@
   "deposit_percent": null,
   "target_regions": [],
   "target_industries": [],
+  "leads_per_run": 5,
   "services": ["websites", "web applications", "mobile apps", "automation", "integrations", "custom software"],
   "monthly_tool_budget": 0,
   "max_followups": 2

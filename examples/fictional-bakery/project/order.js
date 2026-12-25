@@ -5,7 +5,7 @@
   const SETTINGS = {
     email: "orders@crumb-bakery.example",
     noticeDays: 2,
-    closedWeekday: 1, // Monday
+    closedWeekday: 1, // Monday, as in Date.getUTCDay(): Sunday is 0
     maxPerItem: 20,
     menu: [
       { id: "sourdough", name: "Sourdough loaf", cents: 650 },
@@ -76,7 +76,9 @@
   }
 
   function oneLine(text) {
-    return String(text || "").replace(/\s+/g, " ").trim().slice(0, 100);
+    const line = String(text || "").replace(/\s+/g, " ").trim().slice(0, 100);
+    // Half an emoji, left by the cut or already in the text, cannot be encoded in a link.
+    return line.replace(/[\uD800-\uDFFF]/gu, "").trim();
   }
 
   function orderText(order) {

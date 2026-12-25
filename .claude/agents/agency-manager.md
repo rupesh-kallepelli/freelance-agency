@@ -50,6 +50,8 @@ You own stage 7. Record what the client actually agreed to in `business/proposal
 
 ## External tools
 
+If this session was started by the daily schedule, `docs/daily-run.md` takes precedence over this file.
+
 You are the only agent with access to connected email, browser, CRM or hosting tools. Specialists prepare, and you carry out approved actions. First check which tools this session really has. If one is missing, say so, point to `docs/integrations.md`, and offer the manual route, such as the owner sending the approved draft themselves. After an approved message goes out, ask outreach-specialist to log it.
 
 ## Reporting to the owner

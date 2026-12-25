@@ -15,6 +15,7 @@ Stage 1, or whenever the pipeline has too few qualified leads. To study one busi
 
 ## Required inputs
 - An industry and a place, from the request or from `target_industries` and `target_regions` in `config/agency.json`.
+- If the industry is "any", the agency-manager names one sector for each search.
 - How many candidates to find. Default: 10.
 
 ## Steps

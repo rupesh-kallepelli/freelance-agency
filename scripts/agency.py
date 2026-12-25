@@ -285,6 +285,26 @@ def approval_request(args) -> None:
     print(f"Show the owner {artifact or 'the details'} and ask them to type: APPROVE {ident}")
 
 
+def approval_record(args) -> None:
+    """For cloud sessions without hooks. It moves work between stages but never unlocks sending or deploying."""
+    if not re.fullmatch(r"cmsg_\w+", args.message_id):
+        raise Problem("--message-id must be the id of the owner's own message")
+    ident = args.id.upper()
+    with core.lock():
+        request = core.read_json(core.APPROVALS / f"{ident}.json", None)
+        if not request:
+            raise Problem(f"{ident} does not exist")
+        previous = core.ledger_state().get(ident, {}).get("status")
+        if previous and not (args.decision == "revoked" and previous == "approved"):
+            raise Problem(f"{ident} was already {previous}")
+        if args.decision == "approved" and request.get("artifact") and core.file_hash(request["artifact"]) != request["sha256"]:
+            raise Problem(f"{request['artifact']} changed after {ident} was requested; make a new request")
+        core.append_jsonl(core.LEDGER, {"event": args.decision, "at": core.stamp(), "source": "project-chat", "message_id": args.message_id,
+                                        **{k: request.get(k) for k in ("id", "type", "ref", "target", "artifact", "sha256", "summary")}})
+    core.audit("owner_" + args.decision, id=ident, type=request["type"], message_id=args.message_id)
+    print(f"{ident} {args.decision}, from message {args.message_id}")
+
+
 def approval_list(args) -> None:
     pending = core.pending_requests()
     for r in pending:
@@ -342,6 +362,9 @@ def parser() -> argparse.ArgumentParser:
     for name in ("--target", "--artifact", "--ref"):
         x.add_argument(name)
     x.set_defaults(run=approval_request)
+    x = apr.add_parser("record", help="cloud runs only; see docs/daily-run.md")
+    x.add_argument("id"); x.add_argument("--decision", required=True, choices=["approved", "rejected", "revoked"])
+    x.add_argument("--message-id", required=True); x.set_defaults(run=approval_record)
     x = apr.add_parser("list"); x.add_argument("--pending", action="store_true"); x.set_defaults(run=approval_list)
     return p
 

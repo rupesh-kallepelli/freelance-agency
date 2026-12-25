@@ -5,6 +5,7 @@
   const form = document.getElementById("order");
   const menu = document.getElementById("menu");
   const result = document.getElementById("result");
+  const announce = document.getElementById("announce");
   const today = () => localDay(new Date());
 
   for (const item of SETTINGS.menu) {
@@ -36,8 +37,16 @@
     };
   }
 
-  form.addEventListener("input", () => {
+  function showTotal() {
     document.getElementById("total").textContent = money(totalCents(read().quantities));
+  }
+
+  // After Back or a reload the browser restores the quantities without an input event.
+  window.addEventListener("pageshow", showTotal);
+
+  form.addEventListener("input", () => {
+    showTotal();
+    announce.textContent = "";
     result.hidden = true; // the prepared email no longer matches the form
   });
 
@@ -52,8 +61,11 @@
     }
     const first = fields.find((field) => errors[field]);
     result.hidden = Boolean(first);
+    announce.textContent = "";
     if (first) {
-      form.elements[first].focus();
+      // Moving focus reads the linked error. If focus is already there, say it instead.
+      if (document.activeElement === form.elements[first]) announce.textContent = errors[first];
+      else form.elements[first].focus();
       return;
     }
     document.getElementById("text").textContent = orderText(order);

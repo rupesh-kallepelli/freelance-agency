@@ -52,6 +52,12 @@ APPROVE APR-0001
 
 To see records without Claude: `python scripts/agency.py status`, `lead list`, `approval list`, or `engagement check <slug>`.
 
+## Run it without you
+
+A daily scheduled task in a claude.ai project can run the agency in the cloud while your computer is off. It moves clients forward, finds and scores leads, drafts outreach, saves the records privately and reports what needs you. It never sends, prices, commits or deploys. [docs/daily-run.md](docs/daily-run.md) is the routine it follows.
+
+The records of the daily run live in the project's private files, not on your computer. Use one place at a time.
+
 ## Approvals
 
 When something needs you, the manager shows it and gives an id. Type `APPROVE APR-0001`, or `REJECT APR-0001: reason`, as the whole message. For sending and deploying, Claude Code then also shows you the exact call to confirm. If the file changes after you approve it, the approval no longer counts. Details and limits are in [docs/safety.md](docs/safety.md).
@@ -86,7 +92,7 @@ config/              workflow stages, scoring, your settings
 business/            leads, clients, outreach, proposals, approvals
 projects/            one git repository per client project
 templates/           document templates
-scripts/             agency.py (records), validate.py (checks)
+scripts/             agency.py (records), state.py (daily run storage), validate.py (checks)
 examples/            a complete fictional client
 tests/               safety tests and a fictional end-to-end run
 docs/                workflow, safety, integrations, examples
@@ -101,11 +107,12 @@ None are included. Email, browser control, GitHub, hosting and CRM each need you
 
 ## Limits
 
-- It is semi-autonomous. It works while a Claude Code session is open, and stops when it needs a decision from you.
+- It is semi-autonomous. It works in an open session or on a daily schedule, and stops when it needs a decision from you.
 - Research covers public pages that web search and page reading can open. It will miss businesses with little online presence.
 - Agents can be wrong. Check facts, estimates and code that matter. Have contracts, tax and data protection reviewed by a professional.
 - Rules on unsolicited business messages differ by country. Check yours, and your prospect's, before sending.
 - The guard recognises risky commands by pattern. It is a strong safety net, not a sandbox.
+- The daily run was tested on a fictional client and starts cautiously. Read its first drafts closely.
 - Agent work uses your Claude plan's limits. Several agents at once use them faster.
 
 ## Change it

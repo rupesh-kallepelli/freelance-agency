@@ -1,24 +1,25 @@
 $ node --test   (examples/fictional-bakery/project, Node v22.24.0)
-✔ TC-01 a valid order has no errors (3.214865ms)
-✔ TC-02 bad quantities are refused and named (0.429806ms)
-✔ TC-03 an empty order is refused (0.135539ms)
-✔ TC-04 the total is exact (0.393224ms)
-✔ TC-05 pickup needs two full days (3.780441ms)
-✔ TC-06 Mondays and invalid dates are refused (0.227618ms)
-✔ TC-07 name and phone are required (0.214903ms)
-✔ TC-08 the email holds the whole order (1.626619ms)
-✔ TC-09 a hostile name cannot change the recipient or add fields (0.54291ms)
-✔ TC-10 every field has a label and a linked error (0.382135ms)
-✔ TC-11 the page has no storage, network or outside resources (0.615812ms)
-✔ TC-12 the page is under 50 KB (0.266291ms)
-ℹ tests 12
+✔ TC-01 a valid order has no errors (2.528733ms)
+✔ TC-02 bad quantities are refused and named (0.390339ms)
+✔ TC-03 an empty order is refused (0.21372ms)
+✔ TC-04 the total is exact (1.371174ms)
+✔ TC-05 pickup needs two full days (3.794303ms)
+✔ TC-06 Mondays and invalid dates are refused (0.321812ms)
+✔ TC-07 name and phone are required (0.335957ms)
+✔ TC-08 the email holds the whole order (1.420456ms)
+✔ TC-09 a hostile name cannot change the recipient or add fields (0.692063ms)
+✔ TC-43 an emoji cut at the length limit, or already broken, still gives a link (0.755626ms)
+✔ TC-10 every field has a label and a linked error (0.273366ms)
+✔ TC-11 the page has no storage, network or outside resources (0.286259ms)
+✔ TC-12 the page is under 50 KB (0.303593ms)
+ℹ tests 13
 ℹ suites 0
-ℹ pass 12
+ℹ pass 13
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 89.769091
+ℹ duration_ms 90.324514
 
 $ browser check   (Chromium, 360 px wide)
 PASS empty submit focuses first field

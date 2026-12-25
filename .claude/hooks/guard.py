@@ -27,6 +27,7 @@ DENY = [
     (r"\b(?:approve|reject|revoke)\s+APR-\d", "only the owner can approve a request, by typing it in the chat"),
     (r"(?:^|[\s\"'=/\\])\.env(?!\.(?:example|sample|template))(?:\.\w+)?(?=$|[\s\"';|&)])|id_(?:rsa|ed25519)\b|\.pem\b|[/\\]credentials[/\\]",
      "this touches a credential file; the owner handles credentials directly"),
+    (r"agency\.py[\"']?\s+approval\s+record", "the hooks are running, so the owner's typed decision is recorded for you"),
     (r"--dangerously-skip-permissions|bypassPermissions|--bare\b|disableAllHooks", "this would switch off the safety controls"),
     (r"\brm\s+(?:-\w+\s+)*[\"']?(?:/|~|\$HOME|[A-Z]:[\\/]?)[\"'/*\s]*(?:$|[;&|])", "this deletes a whole drive or home folder"),
 ]

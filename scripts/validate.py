@@ -109,7 +109,7 @@ def main() -> int:
         for ref in re.findall(r"`((?:templates|config|scripts|docs|tests|examples)/[\w./-]+\.\w+)`", text):
             if ref.startswith("docs/") and path.parent.parent.name == "skills" or ref == "config/agency.json":
                 continue  # in a skill, docs/ means the client project's own docs folder
-            if ref in {"docs/architecture.md", "docs/project-plan.md", "docs/traceability.md", "docs/test-evidence.txt"}:
+            if ref in {"docs/architecture.md", "docs/design.md", "docs/project-plan.md", "docs/traceability.md", "docs/test-evidence.txt"}:
                 continue
             check((ROOT / ref).exists(), f"{path.relative_to(ROOT)} mentions missing {ref}")
         for kind in re.findall(r"--type (\w+)", text):

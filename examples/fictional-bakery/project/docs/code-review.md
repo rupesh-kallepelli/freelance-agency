@@ -3,7 +3,7 @@
 FICTIONAL EXAMPLE. Written by the same author as the code, so it is not an independent review. In a real project, solution-architect reviews.
 
 Commit: example as shipped. Date: 2026-12-25.
-Commands run and results: `node --test`, 12 passed.
+Commands run and results: `node --test`, 13 passed.
 
 | Severity | File and line | Finding and effect | Suggested fix | Status |
 | :- | :- | :- | :- | :- |

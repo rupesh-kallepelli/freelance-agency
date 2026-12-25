@@ -135,9 +135,10 @@ def is_live(record: dict) -> tuple[bool, str]:
     return True, "ok"
 
 
-def live_approvals(kind: str, ref: str | None = None) -> list[dict]:
+def live_approvals(kind: str) -> list[dict]:
+    """Approvals strong enough to unlock an action: only those a hook recorded from the owner's own typing."""
     return [r for r in ledger_state().values()
-            if r["type"] == kind and (ref is None or r.get("ref") == ref) and is_live(r)[0]]
+            if r["type"] == kind and r.get("source") != "project-chat" and is_live(r)[0]]
 
 
 def pending_requests() -> list[dict]:
