@@ -1,15 +1,15 @@
 {
-  "_help": "Stages 1 and 2 run per lead. An engagement opens at stage 3 for a qualified lead. {slug} is the engagement folder name.",
+  "_help": "Stages 1 and 2 run per lead. An engagement opens at stage 3 for a qualified lead. {slug} is the client's folder name.",
   "stages": [
     {
       "stage": 1,
-      "key": "find-clients",
-      "title": "Find clients",
-      "owner": "business-researcher",
+      "key": "market-discovery",
+      "title": "Market discovery",
+      "owner": "market-researcher",
       "support": [],
       "skills": [
-        "discover-clients",
-        "research-business"
+        "discover-business-opportunities",
+        "research-prospects"
       ],
       "inputs": [
         "config/agency.json"
@@ -21,9 +21,9 @@
     },
     {
       "stage": 2,
-      "key": "qualify-clients",
-      "title": "Qualify clients",
-      "owner": "lead-qualifier",
+      "key": "qualification",
+      "title": "Opportunity qualification",
+      "owner": "lead-sales-agent",
       "support": [],
       "skills": [
         "qualify-leads"
@@ -38,9 +38,9 @@
     },
     {
       "stage": 3,
-      "key": "prepare-outreach",
-      "title": "Prepare outreach",
-      "owner": "outreach-specialist",
+      "key": "outreach",
+      "title": "Outreach preparation",
+      "owner": "lead-sales-agent",
       "support": [],
       "skills": [
         "prepare-outreach"
@@ -62,12 +62,10 @@
       "stage": 4,
       "key": "client-communication",
       "title": "Client communication",
-      "owner": "outreach-specialist",
-      "support": [
-        "client-success"
-      ],
+      "owner": "lead-sales-agent",
+      "support": [],
       "skills": [
-        "prepare-outreach"
+        "manage-client-responses"
       ],
       "inputs": [
         "business/outreach/{slug}/outreach-01.md"
@@ -81,11 +79,11 @@
       "stage": 5,
       "key": "requirement-discovery",
       "title": "Requirement discovery",
-      "owner": "business-analyst",
+      "owner": "client-business-analyst",
       "support": [],
       "skills": [
-        "client-discovery",
-        "write-brd-srs"
+        "conduct-client-discovery",
+        "prepare-brd-srs"
       ],
       "inputs": [
         "business/outreach/{slug}/communication-log.md"
@@ -101,14 +99,14 @@
     {
       "stage": 6,
       "key": "proposal",
-      "title": "Proposal",
-      "owner": "proposal-specialist",
+      "title": "Proposal and commercial approval",
+      "owner": "proposal-commercial-manager",
       "support": [
         "solution-architect"
       ],
       "skills": [
-        "prepare-proposal",
-        "plan-architecture"
+        "prepare-project-estimates",
+        "create-client-proposals"
       ],
       "inputs": [
         "business/clients/{slug}/brd.md",
@@ -116,21 +114,8 @@
       ],
       "outputs": [
         "business/proposals/{slug}/architecture-outline.md",
-        "business/proposals/{slug}/proposal.md"
-      ],
-      "approvals": []
-    },
-    {
-      "stage": 7,
-      "key": "approval",
-      "title": "Approval",
-      "owner": "agency-manager",
-      "support": [],
-      "skills": [],
-      "inputs": [
-        "business/proposals/{slug}/proposal.md"
-      ],
-      "outputs": [
+        "business/proposals/{slug}/estimate-internal.md",
+        "business/proposals/{slug}/proposal.md",
         "business/proposals/{slug}/acceptance.md"
       ],
       "approvals": [
@@ -145,121 +130,118 @@
       ]
     },
     {
-      "stage": 8,
-      "key": "design",
-      "title": "Design",
-      "owner": "ui-ux-designer",
-      "support": [
-        "solution-architect"
-      ],
+      "stage": 7,
+      "key": "design-planning",
+      "title": "Design and planning",
+      "owner": "solution-architect",
+      "support": [],
       "skills": [
-        "design-application",
-        "plan-architecture"
+        "design-software-architecture",
+        "design-database-and-apis"
       ],
       "inputs": [
         "business/clients/{slug}/srs.md",
         "business/proposals/{slug}/acceptance.md"
       ],
       "outputs": [
-        "projects/{slug}/docs/design.md",
-        "projects/{slug}/docs/architecture.md"
+        "projects/active/{slug}/docs/design.md",
+        "projects/active/{slug}/docs/architecture.md",
+        "projects/active/{slug}/docs/project-plan.md"
       ],
       "approvals": [
         {
           "type": "design_signoff",
-          "artifact": "projects/{slug}/docs/design.md"
+          "artifact": "projects/active/{slug}/docs/design.md"
         }
       ]
     },
     {
-      "stage": 9,
+      "stage": 8,
       "key": "development",
       "title": "Development",
-      "owner": "agency-manager",
+      "owner": "software-engineering-agent",
       "support": [
-        "frontend-developer",
-        "backend-developer",
-        "solution-architect"
+        "quality-devops-client-success"
       ],
       "skills": [
-        "develop-application",
+        "develop-software",
         "review-code"
       ],
       "inputs": [
-        "projects/{slug}/docs/design.md",
-        "projects/{slug}/docs/architecture.md"
+        "projects/active/{slug}/docs/design.md",
+        "projects/active/{slug}/docs/architecture.md",
+        "projects/active/{slug}/docs/project-plan.md"
       ],
       "outputs": [
-        "projects/{slug}/docs/project-plan.md",
-        "projects/{slug}/docs/traceability.md",
-        "projects/{slug}/docs/code-review.md"
+        "projects/active/{slug}/docs/traceability.md",
+        "projects/active/{slug}/docs/code-review.md"
+      ],
+      "approvals": []
+    },
+    {
+      "stage": 9,
+      "key": "quality-assurance",
+      "title": "Quality assurance",
+      "owner": "quality-devops-client-success",
+      "support": [
+        "software-engineering-agent"
+      ],
+      "skills": [
+        "test-software"
+      ],
+      "inputs": [
+        "projects/active/{slug}/docs/traceability.md"
+      ],
+      "outputs": [
+        "projects/active/{slug}/docs/test-plan.md",
+        "projects/active/{slug}/docs/test-evidence.txt",
+        "projects/active/{slug}/docs/test-report.md"
       ],
       "approvals": []
     },
     {
       "stage": 10,
-      "key": "quality-assurance",
-      "title": "Quality assurance",
-      "owner": "qa-engineer",
-      "support": [],
-      "skills": [
-        "test-application"
-      ],
-      "inputs": [
-        "projects/{slug}/docs/traceability.md"
-      ],
-      "outputs": [
-        "projects/{slug}/docs/test-plan.md",
-        "projects/{slug}/docs/test-evidence.txt",
-        "projects/{slug}/docs/test-report.md"
-      ],
-      "approvals": []
-    },
-    {
-      "stage": 11,
       "key": "deployment",
-      "title": "Deployment",
-      "owner": "devops-engineer",
+      "title": "Deployment preparation",
+      "owner": "quality-devops-client-success",
       "support": [],
       "skills": [
         "prepare-deployment"
       ],
       "inputs": [
-        "projects/{slug}/docs/test-report.md"
+        "projects/active/{slug}/docs/test-report.md"
       ],
       "outputs": [
-        "projects/{slug}/docs/deployment-checklist.md"
+        "projects/active/{slug}/docs/deployment-checklist.md"
       ],
       "approvals": [
         {
           "type": "deploy_production",
-          "artifact": "projects/{slug}/docs/deployment-checklist.md"
+          "artifact": "projects/active/{slug}/docs/deployment-checklist.md"
         }
       ]
     },
     {
-      "stage": 12,
-      "key": "delivery-maintenance",
-      "title": "Delivery and maintenance",
-      "owner": "client-success",
-      "support": [
-        "devops-engineer"
-      ],
+      "stage": 11,
+      "key": "handover-maintenance",
+      "title": "Handover and maintenance",
+      "owner": "quality-devops-client-success",
+      "support": [],
       "skills": [
-        "client-handover",
-        "maintain-application"
+        "prepare-client-handover",
+        "manage-maintenance"
       ],
       "inputs": [
-        "projects/{slug}/docs/deployment-checklist.md"
+        "projects/active/{slug}/docs/deployment-checklist.md"
       ],
       "outputs": [
-        "projects/{slug}/docs/handover.md",
-        "projects/{slug}/docs/maintenance-report.md"
+        "projects/active/{slug}/docs/handover.md",
+        "projects/active/{slug}/docs/maintenance-report.md"
       ],
       "approvals": [
         {
           "type": "client_delivery",
-          "artifact": "projects/{slug}/docs/handover.md"
+          "artifact": "projects/active/{slug}/docs/handover.md"
         }
       ]
     }

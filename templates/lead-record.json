@@ -1,18 +1,23 @@
 [
   {
     "business_name": "",
-    "location": "",
-    "industry": "",
     "website": "",
     "no_website_evidence": "",
+    "country": "",
+    "location": "",
+    "industry": "",
+    "description": "",
+    "problem": "",
     "facts": [
       { "statement": "", "source": "https://", "checked_on": "YYYY-MM-DD" }
     ],
     "assumptions": [""],
-    "opportunity": "",
+    "proposed_solution": "",
     "contacts": [
       { "type": "email | phone | form", "value": "", "role": "", "source": "https://" }
     ],
-    "unknowns": [""]
+    "unknowns": [""],
+    "confidence": "low | medium | high",
+    "researched_on": "YYYY-MM-DD"
   }
 ]

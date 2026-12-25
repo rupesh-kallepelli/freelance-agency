@@ -15,10 +15,13 @@ ROOT = Path(__file__).resolve().parents[2]
 APPROVALS = ROOT / "business" / "approvals"
 LEDGER = APPROVALS / "ledger.jsonl"
 DNC = ROOT / "business" / "leads" / "do-not-contact.json"
-AUDIT = ROOT / "logs" / "audit.jsonl"
+AUDIT = ROOT / "logs" / "approvals" / "audit.jsonl"
+ERRORS = ROOT / "logs" / "errors" / "errors.jsonl"
+ACTIVITY = ROOT / "logs" / "agent-activity" / "activity.jsonl"
+MANAGER = "agency-manager"
 
 APPROVAL_TYPES = {
-    "send_message": "Send an email or message, or contact a prospect or client",
+    "send_message": "Send an email, message or proposal, or contact a prospect or client",
     "client_commitment": "Make a promise or commitment to a client",
     "quote_price": "Quote or change a price",
     "accept_project": "Accept a project or sign a contract",

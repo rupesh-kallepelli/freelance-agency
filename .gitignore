@@ -1,14 +1,17 @@
-# Client and lead data is confidential and stays off git. Back it up separately.
-business/**
-!business/**/
-!business/**/.gitkeep
+# Client, lead and project data is confidential and stays off git. Back it up separately.
 # Each client project is its own git repository.
-projects/*
-!projects/.gitkeep
-logs/*
-!logs/.gitkeep
-reports/*
-!reports/.gitkeep
+business/*/*
+business/*.json*
+business/.history/
+projects/*/*
+reports/*/*
+logs/*/*
+logs/.*
+!business/*/.gitkeep
+!projects/*/.gitkeep
+!reports/*/.gitkeep
+!logs/*/.gitkeep
+
 # Your rates and address.
 config/agency.json
 .env

@@ -18,10 +18,10 @@ class Agency:
         self.root.mkdir()
         for name in (".claude", "config", "scripts", "templates", "examples", "docs"):
             shutil.copytree(SOURCE / name, self.root / name, ignore=shutil.ignore_patterns("__pycache__", "settings.local.json"))
-        for name in ("leads/research", "leads/scores", "clients", "outreach", "proposals", "approvals"):
+        for name in ("leads/research", "leads/scores", "clients", "outreach", "proposals", "approvals", "commercial"):
             (self.root / "business" / name).mkdir(parents=True)
-        for name in ("projects", "logs", "reports"):
-            (self.root / name).mkdir()
+        for name in ("projects/active", "projects/completed", "projects/archived", "logs", "reports"):
+            (self.root / name).mkdir(parents=True)
 
     def close(self):
         self.temp.cleanup()

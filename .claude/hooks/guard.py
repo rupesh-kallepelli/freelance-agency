@@ -74,19 +74,17 @@ MCP_SEND = re.compile(r"send|reply|forward|post_?message|create_?message|schedul
 MCP_DEPLOY = re.compile(r"deploy|promote|rollback", I)
 
 # Role boundaries for Edit/Write. Agents not listed may write anywhere the rules allow.
+OTHER_HELPERS = ["projects/active/*"]  # helpers that are not agency agents, such as those an engineer starts
 WRITE_SCOPE = {
-    "business-researcher": ["business/leads/research/*"],
-    "lead-qualifier": ["business/leads/*", "reports/*"],
-    "outreach-specialist": ["business/outreach/*"],
-    "business-analyst": ["business/clients/*", "projects/*/docs/*"],
-    "proposal-specialist": ["business/proposals/*"],
-    "ui-ux-designer": ["projects/*/docs/*", "projects/*/design/*"],
-    "solution-architect": ["projects/*/docs/*", "business/proposals/*"],
-    "frontend-developer": ["projects/*"],
-    "backend-developer": ["projects/*"],
-    "qa-engineer": ["projects/*/docs/*", "projects/*test*", "projects/*spec*", "projects/*e2e*", "reports/*"],
-    "devops-engineer": ["projects/*"],
-    "client-success": ["projects/*/docs/*", "business/clients/*", "business/outreach/*", "reports/*"],
+    "market-researcher": ["business/leads/research/*"],
+    "lead-sales-agent": ["business/leads/*", "business/outreach/*", "reports/sales/*"],
+    "client-business-analyst": ["business/clients/*", "projects/active/*/docs/*"],
+    "proposal-commercial-manager": ["business/proposals/*", "business/commercial/*"],
+    "solution-architect": ["projects/active/*/docs/*", "projects/active/*/design/*", "business/proposals/*"],
+    "software-engineering-agent": ["projects/active/*"],
+    "quality-devops-client-success": ["projects/active/*/docs/*", "projects/active/*test*", "projects/active/*spec*", "projects/active/*e2e*",
+                                      "projects/active/*/deploy/*", "projects/active/*/.github/*", "projects/active/*dockerfile*",
+                                      "projects/active/*compose*", "business/clients/*", "reports/*"],
 }
 
 
@@ -166,7 +164,7 @@ def check_shell(command: str, agent: str) -> None:
             deny("safety", f"Blocked: {reason}.")
     if SAFETY_FILES.search(command) and WRITES.search(command):
         deny("safety", "Blocked: safety files cannot be changed from the shell. Use Edit so the owner sees the change.")
-    if agent and agent != "agency-manager" and re.search(r"agency\.py[\"']?\s+engagement\s+(?:start|advance|reopen|hold|resume)", command, I):
+    if agent and agent != core.MANAGER and re.search(r"agency\.py[\"']?\s+engagement\s+(?:start|advance|reopen|hold|resume)", command, I):
         deny("role", "Only the agency-manager moves an engagement between stages. Report your result to it.")
     for kind, pattern in RECORDED:
         if re.search(pattern, command, I):
@@ -196,21 +194,29 @@ def check_edit(raw: str, agent: str) -> None:
     except ValueError:
         return  # outside the agency folder: Claude Code's own prompt applies
     low = rel.lower()
-    if low.startswith("business/approvals/") or low == "logs/audit.jsonl":
+    if low.startswith("business/approvals/") or low.startswith("logs/approvals/"):
         deny("safety", "Approval and audit records are written only by the agency scripts and hooks.")
-    if low == "business/leads/leads.json" or low.endswith("/engagement.json"):
+    if low == "business/leads/leads.json" or low == "business/register.json" or low == "business/commercial/finance.json" \
+            or low.endswith(("/engagement.json", "/events.jsonl", "/communication-log.md", "history.jsonl")):
         deny("safety", "This record is maintained by scripts/agency.py. Use its commands.")
     if low.startswith((".claude/", "config/")) or low in {"claude.md", ".mcp.json"}:
-        if agent and agent != "agency-manager":
+        if agent and agent != core.MANAGER:
             deny("role", "Only the owner and the agency-manager change the agency's own configuration.")
         ask("safety", f"This changes how the agency itself works ({rel}).")
-    scope = WRITE_SCOPE.get(agent)
+    scope = WRITE_SCOPE.get(agent, OTHER_HELPERS) if agent and agent != core.MANAGER else None
     if scope and not any(fnmatch(low, pattern) for pattern in scope):
         deny("role", f"{agent} does not own {rel}. It may write to: {', '.join(scope)}. Ask the agency-manager to assign this.")
+    if low.startswith("business/") and path.is_file():
+        # Business documents are not in git, so keep the version that is about to be replaced.
+        copy = core.ROOT / "business" / ".history" / f"{rel[9:]}.{core.now():%Y%m%dT%H%M%S%f}"
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        copy.write_bytes(path.read_bytes())
 
 
-def check_mcp(tool: str, tool_input: dict) -> None:
+def check_mcp(tool: str, tool_input: dict, agent: str) -> None:
     name = tool.split("__")[-1]
+    if agent and agent != core.MANAGER and not MCP_READ.search(name):
+        deny("role", "Only the agency-manager uses connected tools that can change something. Report what is needed to it.")
     if MCP_SEND.search(name) and not MCP_READ.search(name):
         record = matching_send(tool_input)
         ask("send_message", f"{record['id']} approves this message to {record['target']}. Confirm sending it now.")
@@ -228,7 +234,7 @@ def check(data: dict) -> None:
     elif tool in {"Edit", "Write", "NotebookEdit"}:
         check_edit(tool_input.get("file_path") or tool_input.get("notebook_path") or "", agent)
     elif tool.startswith("mcp__"):
-        check_mcp(tool, tool_input)
+        check_mcp(tool, tool_input, agent)
     elif tool == "Artifact":
         ask("share_confidential", "This publishes a page outside this folder. Owner approval needed.")
     elif tool == "WebFetch":
@@ -285,5 +291,9 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as error:  # fail closed
+        try:
+            core.append_jsonl(core.ERRORS, {"at": core.stamp(), "where": "guard.py", "error": f"{type(error).__name__}: {error}"})
+        except OSError:
+            pass
         sys.stderr.write(f"Agency guard failed, so the call is blocked: {type(error).__name__}: {error}")
         sys.exit(2)

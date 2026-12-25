@@ -1,7 +1,7 @@
 {
-  "business_potential": { "score": 0, "evidence": "" },
+  "business_need": { "score": 0, "evidence": "" },
+  "fit": { "score": 0, "evidence": "" },
   "urgency": { "score": 0, "evidence": "" },
-  "budget_indicators": { "score": 0, "evidence": "" },
-  "technical_opportunity": { "score": 0, "evidence": "" },
-  "conversion_likelihood": { "score": 0, "evidence": "" }
+  "buying_indicators": { "score": 0, "evidence": "" },
+  "project_value": { "score": 0, "evidence": "" }
 }

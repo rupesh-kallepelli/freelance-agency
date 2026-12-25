@@ -10,25 +10,25 @@ Target: $ARGUMENTS
 ## Purpose
 Spend the owner's attention only on leads that can become good projects.
 
-## When to use
+## Trigger conditions
 Stage 2, after discovery or research, or when a lead's facts change.
 
-## Required inputs
+## Inputs
 - A research JSON file, or the id of a lead already imported.
 - `config/scoring.json`.
 
-## Steps
-1. Import with `python scripts/agency.py lead import <file>`. The script rejects records without sources and skips duplicates. Send rejected records back to business-researcher with the reason.
+## Execution procedure
+1. Import with `python scripts/agency.py lead import <file>`. The script rejects records without sources and skips duplicates. Send rejected records back to market-researcher with the reason.
 2. Read each new lead's facts, assumptions and unknowns.
 3. Score five criteria from 0 to 5:
 
 | Criterion | 1 | 3 | 5 |
 | :- | :- | :- | :- |
-| business_potential | Tiny or unclear | Stable, established | Growing, several sites or services |
-| urgency | No sign of need | Visible daily friction | Dated event or public complaint pattern |
-| budget_indicators | None known | Staff, premises, paid marketing | Recent investment or a published budget |
-| technical_opportunity | Vague | Clear problem, some unknowns | Clear problem that fits our services well |
-| conversion_likelihood | No route in | Public enquiry channel | Named decision-maker, or an inbound or referred lead |
+| business_need | No clear problem | Visible daily friction | The business states the problem itself |
+| fit | Far from our services | Fits, with some unknowns | Matches a service we list, and is feasible |
+| urgency | No sign | A cause for change this year | A dated event, deadline or tender |
+| buying_indicators | None known | Staff, premises, a public enquiry channel | Budget, recent investment, or a named decision role |
+| project_value | One small page | A useful small system | A larger or repeating need |
 
 4. Save the scores in `business/leads/scores/<lead-id>.json`, in the format of `templates/lead-score.json`. Quote the fact behind each score above 1.
 5. Run `python scripts/agency.py lead score <lead-id> <file>`. It calculates the total and the status.
@@ -36,13 +36,17 @@ Stage 2, after discovery or research, or when a lead's facts change.
 
 ## Expected outputs
 - Updated `leads.json`, written by the script.
-- A ranked summary: score, status, reason, main doubt, suggested contact channel.
+- A ranked summary: score, status, reason, main doubt, suggested contact channel, and the decision-maker role to look for.
 
 ## Quality checks
 - Every score above 1 names its evidence.
 - Two similar leads have similar scores.
-- A lead with no public contact channel is not marked qualified.
+- A lead with no public contact channel is not marked QUALIFIED.
 
-## Escalate when
+## Approval requirements
+None. Scoring a lead does not permit contact.
+
+## Failure and escalation
+Stop and tell the agency-manager when:
 - The owner might know a business, or it competes with a current client.
 - Fewer than one lead in ten qualifies. The target market may be wrong.

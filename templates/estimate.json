@@ -1,0 +1,11 @@
+{
+  "market": "india | international",
+  "items": [
+    { "id": "FR-01", "name": "", "low": 0, "likely": 0, "high": 0 }
+  ],
+  "risk_allowance_percent": 0,
+  "risk_reason": "",
+  "other_costs": [
+    { "name": "", "amount": 0, "period": "monthly | yearly | once", "basis": "verified | estimated", "source": "https://" }
+  ]
+}

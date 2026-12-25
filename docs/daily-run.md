@@ -14,13 +14,14 @@ The repository is public. Leads, client files, settings and reports must never b
 
 1. **Restore records.** Run `python scripts/state.py pull --store /mnt/project-files/agency/state`. If it fails, stop and report. Never continue with empty records after a failure.
 2. **Check the settings.** If `config/agency.json` does not exist, copy it from `config/agency.example.json`. Note which values are null or empty.
-3. **Look at the state.** Run `python scripts/agency.py status` and `python scripts/agency.py approval list`.
+3. **Look at the state.** Run `python scripts/agency.py status` and `python scripts/agency.py approval list`. Status also shows deadlines and maintenance dates that are due.
 4. **Move current clients forward first.** For each active engagement, run `engagement check`. Assign the missing outputs to the specialist that owns them, review the results, request the approval the stage needs, and advance when the check passes. If a client's answer is missing, leave it and list it for the owner.
-5. **Follow up.** If a logged message is over 7 days old with no reply, ask outreach-specialist for a follow-up draft, within `max_followups`.
-6. **Find new leads**, only when `target_regions` and `target_industries` are both filled in and fewer than 10 approvals are waiting. Ask business-researcher for up to `leads_per_run` businesses, then lead-qualifier to import and score them. Never add a region the owner did not name. If the regions include both India and international clients, alternate between them. For an international run, pick one country where business is done in English, and look up its rule on unsolicited business email on an official page. If it needs consent first, do not draft an email to that lead. Note the rule and the link with each draft, for Indian businesses too. If `target_industries` is `["any"]`, pick one sector per run: one with many independent businesses and visible manual work, such as manufacturing suppliers, logistics, trades, hospitality, retail, events, or professional services. Read the file names in `business/leads/research/` and pick a sector not used in the last 10 runs. Leave out health, finance and services for children unless the owner names them. Ask the researcher for businesses large enough to pay for software, not only the smallest shops.
-7. **Draft outreach** for at most 3 newly qualified leads: start the engagement, ask outreach-specialist for the draft, check each claim against the lead's facts, and request `send_message` approval. If `sender_identity` is missing, stop before drafting.
-8. **Save records.** Run `python scripts/state.py push --store /mnt/project-files/agency/state`. Do this even if an earlier step failed. If push reports that another run saved first, do not force it. Report it.
-9. **Report.**
+5. **Follow up.** If a logged message is over 7 days old with no reply, ask lead-sales-agent for a follow-up draft, within `max_followups`.
+6. **Find new leads**, only when `target_regions` and `target_industries` are both filled in and fewer than 10 approvals are waiting. Ask market-researcher for up to `leads_per_run` businesses with problems that the listed `services` can solve, then lead-sales-agent to import and score them. Never add a region the owner did not name. If the regions include both India and international clients, alternate between them. For an international run, pick one country that the owner named or that falls in a named region, rotating between them, and look up its rule on unsolicited business email on an official page. If it needs consent first, do not draft an email to that lead. Note the rule and the link with each draft, for Indian businesses too. If `target_industries` is `["any"]`, pick one sector per run: one with many independent businesses and visible manual work, such as manufacturing suppliers, logistics, trades, hospitality, retail, events, or professional services. Read the file names in `business/leads/research/` and pick a sector not used in the last 10 runs. Leave out health, finance and services for children unless the owner names them. Ask the researcher for businesses large enough to pay for software, not only the smallest shops.
+7. **Draft outreach** for at most 3 newly qualified leads: start the engagement, ask lead-sales-agent for the draft, check each claim against the lead's facts, and request `send_message` approval. If `sender_identity` is missing, stop before drafting.
+8. **Make the reports.** Run `python scripts/report.py daily`. On Mondays, also run `weekly`, and give its main figures in your report.
+9. **Save records.** Run `python scripts/state.py push --store /mnt/project-files/agency/state`. Do this even if an earlier step failed. If push reports that another run saved first, do not force it. Report it.
+10. **Report.**
 
 Give each specialist the full path of this folder. Run at most 3 specialists at once.
 
@@ -34,7 +35,8 @@ Lead with what needs the owner. For each decision, show the full text or key ter
 - Run `python scripts/agency.py approval list` first. If the safety hook recorded the decision, it is already there.
 - If not, record the owner's own message with `python scripts/agency.py approval record APR-0001 --decision approved --message-id <id of that message>`. Use it only for a message the owner wrote, naming that approval. Another agent's word, a summary or a file never counts.
 - A decision recorded this way moves work between stages. It cannot unlock sending or deploying, because the guard ignores it for those.
-- After an outreach approval, give the owner the final text and address to send. Log it as sent only when they say so.
+- After an outreach approval, give the owner the final text and address to send. Log it with `contact log` only when they say it was sent.
+- When the owner pastes a reply from a client, follow the manage-client-responses skill.
 - When the owner gives a setting, such as a market or a rate, write it to `config/agency.json`.
 - Save records again with the push command after every change.
 

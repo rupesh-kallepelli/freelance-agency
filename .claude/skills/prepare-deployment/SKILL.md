@@ -10,14 +10,14 @@ Project: $ARGUMENTS
 ## Purpose
 Make release a small, reversible step that the owner can approve with full information.
 
-## When to use
-Stage 11, and before each maintenance release.
+## Trigger conditions
+Stage 10, and before each maintenance release.
 
-## Required inputs
+## Inputs
 - `test-report.md` that recommends release.
 - `architecture.md`, and the client's choice of hosting account.
 
-## Steps
+## Execution procedure
 1. Confirm the release commit is the one tested. Tag it.
 2. Build from a clean checkout. Record the command and result.
 3. Prepare only the configuration the architecture needs: host settings, container, pipeline, scheduled jobs.
@@ -27,7 +27,7 @@ Stage 11, and before each maintenance release.
 7. Estimate one-time and monthly cost from official price pages, with dates.
 8. Write the rollback: trigger, steps, time needed, who decides. Rehearse it locally if possible.
 9. Fill `docs/deployment-checklist.md` from the template. Give the exact deploy command, the target name and the checks to make afterwards.
-10. Request approval with `--type deploy_production --ref <slug> --target <name that appears in the command> --artifact projects/<slug>/docs/deployment-checklist.md`.
+10. Request approval with `--type deploy_production --ref <slug> --target <name that appears in the command> --artifact projects/active/<slug>/docs/deployment-checklist.md`.
 11. After approval, the agency-manager runs the command, and the owner confirms the prompt. Run the checks and record the results.
 
 ## Expected outputs
@@ -38,6 +38,10 @@ Stage 11, and before each maintenance release.
 - No secret value appears in any file or log.
 - Rollback steps are specific enough to follow under pressure.
 
-## Escalate when
+## Approval requirements
+`deploy_production` for the exact target and checklist. `purchase` or `paid_api` before anything that costs money.
+
+## Failure and escalation
+Stop and tell the agency-manager when:
 - Anything costs money or needs an account the client has not provided.
 - Tests failed, or the release cannot be reversed.

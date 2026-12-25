@@ -1,0 +1,43 @@
+{
+  "market": "international",
+  "items": [
+    {
+      "id": "T-01",
+      "name": "Design",
+      "low": 2,
+      "likely": 3,
+      "high": 4
+    },
+    {
+      "id": "FR-01 to FR-05",
+      "name": "Order page",
+      "low": 6,
+      "likely": 8,
+      "high": 10
+    },
+    {
+      "id": "T-02",
+      "name": "Testing",
+      "low": 2,
+      "likely": 3,
+      "high": 4
+    },
+    {
+      "id": "T-03",
+      "name": "Deployment and handover",
+      "low": 2,
+      "likely": 3,
+      "high": 4
+    },
+    {
+      "id": "T-04",
+      "name": "Meetings",
+      "low": 2,
+      "likely": 3,
+      "high": 4
+    }
+  ],
+  "risk_allowance_percent": 20,
+  "risk_reason": "The client's hosting is unknown.",
+  "other_costs": []
+}

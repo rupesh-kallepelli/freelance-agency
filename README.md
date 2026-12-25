@@ -1,6 +1,6 @@
 # AI software freelancing agency for Claude Code
 
-Thirteen Claude Code agents that work as a small software company. They find and research businesses, qualify leads, draft outreach, gather requirements, write proposals, design, build, test, and prepare deployment and handover. You are the owner. They prepare the work, and you approve anything that reaches a client, costs money or cannot be undone.
+Eight Claude Code agents that work as a small custom software company for clients in India and abroad. They find and research businesses, qualify leads, draft outreach, gather requirements, estimate, write proposals, design, build, test, and prepare deployment, handover and maintenance. You are the owner. They prepare the work, and you approve anything that reaches a client, costs money or cannot be undone.
 
 There is no app, server or database. It is a folder of Claude Code configuration, Markdown, JSON and a few Python scripts.
 
@@ -33,7 +33,7 @@ claude
 
 1. Accept the question about trusting this folder. **Without this, Claude Code ignores the safety hooks.**
 2. The header shows `@agency-manager`. Type `What needs my attention?`. The answer should mention the agency's state and the missing settings.
-3. Open `config/agency.json`, which is created on first start, and fill in your agency name, sender identity, postal address, currency, hourly rate, deposit and target market. This file stays off git.
+3. Open `config/agency.json`, which is created on first start, and fill in your agency name, sender identity, postal address, deposit, target market, and a rate card for India and for international clients. This file stays off git.
 
 Always start in this folder, not inside `projects/<slug>`. If your settings start another agent, use `claude --agent agency-manager`.
 
@@ -42,19 +42,19 @@ Always start in this folder, not inside `projects/<slug>`. If your settings star
 Ask in plain words, or use a skill command:
 
 ```
-/discover-clients dental clinics in Pune, 8 leads
+/discover-business-opportunities logistics companies in Pune, 8 leads
 Import and score the latest research file
-Start an engagement for LEAD-0001 as green-dental and draft the first email
+Start an engagement for LEAD-0001 as sample-logistics and draft the first email
 APPROVE APR-0001
 ```
 
-[docs/examples.md](docs/examples.md) has a request for every stage. [docs/workflow.md](docs/workflow.md) explains the 12 stages and what each one needs.
+[docs/examples.md](docs/examples.md) has a request for every stage. [docs/workflow.md](docs/workflow.md) explains the 11 stages, statuses and records.
 
-To see records without Claude: `python scripts/agency.py status`, `lead list`, `approval list`, or `engagement check <slug>`.
+To see records without Claude: `python scripts/agency.py status`, `lead list`, `approval list`, `register list`, or `engagement check <slug>`. For figures: `python scripts/report.py weekly`.
 
 ## Run it without you
 
-A daily scheduled task in a claude.ai project can run the agency in the cloud while your computer is off. It moves clients forward, finds and scores leads, drafts outreach, saves the records privately and reports what needs you. It never sends, prices, commits or deploys. [docs/daily-run.md](docs/daily-run.md) is the routine it follows.
+A daily scheduled task in a claude.ai project can run the agency in the cloud while your computer is off. It moves clients forward, finds and scores leads, drafts outreach, saves the records privately and reports what needs you. It never sends, prices, commits or deploys. [docs/daily-run.md](docs/daily-run.md) is the routine it follows. [docs/scheduling.md](docs/scheduling.md) covers this and Windows Task Scheduler.
 
 The records of the daily run live in the project's private files, not on your computer. Use one place at a time.
 
@@ -66,37 +66,33 @@ When something needs you, the manager shows it and gives an id. Type `APPROVE AP
 
 | Agent | Responsibility |
 | :- | :- |
-| agency-manager | Coordinates, reviews, tracks stages, brings you decisions |
-| business-researcher | Finds businesses with a real, sourced need |
-| lead-qualifier | Removes duplicates, scores leads, keeps the lead database |
-| outreach-specialist | Drafts messages and replies, tracks follow-ups |
-| business-analyst | Discovery, BRD, SRS, user stories |
-| proposal-specialist | Estimates, proposals, terms |
-| ui-ux-designer | Journeys, wireframes, UI specification |
-| solution-architect | Architecture, technology, cost, code review |
-| frontend-developer | User interfaces |
-| backend-developer | APIs, data, integrations |
-| qa-engineer | Test plans, testing, defect reports |
-| devops-engineer | Builds, environments, deployment and rollback plans |
-| client-success | Progress reports, handover, support, maintenance |
+| agency-manager | Assigns work, reviews it, tracks stages and approvals, reports, brings you decisions |
+| market-researcher | Finds businesses with a real, sourced software problem |
+| lead-sales-agent | Lead records, scoring, outreach, replies, follow-ups |
+| client-business-analyst | Discovery, BRD, SRS, change requests |
+| proposal-commercial-manager | Estimates, India and international proposals, money records |
+| solution-architect | Architecture, data and APIs, journeys, wireframes, project plan |
+| software-engineering-agent | All code and automated tests. It may start temporary helpers. |
+| quality-devops-client-success | Code review, testing, deployment preparation, handover, maintenance |
 
 ## Folders
 
 ```
-.claude/agents/      13 agents
-.claude/skills/      15 skills
-.claude/hooks/       safety guard, approval recorder, session status
+.claude/agents/      8 agents
+.claude/skills/      18 skills
+.claude/hooks/       safety guard, approval recorder, session status, agent activity
 .claude/settings.json
 CLAUDE.md            rules for every agent
 config/              workflow stages, scoring, your settings
-business/            leads, clients, outreach, proposals, approvals
-projects/            one git repository per client project
-templates/           document templates
-scripts/             agency.py (records), state.py (daily run storage), validate.py (checks)
+business/            leads, clients, outreach, proposals, approvals, commercial
+projects/            active, completed, archived: one git repository per client project
+templates/           document templates and a project starter
+reports/             daily, weekly, sales, delivery
+logs/                agent-activity, approvals, errors
+scripts/             agency.py (records), report.py, state.py (daily run storage), validate.py
 examples/            a complete fictional client
 tests/               safety tests and a fictional end-to-end run
-docs/                workflow, safety, integrations, examples
-reports/  logs/
+docs/                workflow, safety, integrations, scheduling, daily run, examples
 ```
 
 Everything in `business/`, `projects/`, `reports/` and `logs/` is excluded from git, because it holds client information. Back up those folders yourself, somewhere private. Do not force-add them, least of all to a public repository.

@@ -14,15 +14,20 @@ sys.path.insert(0, str(ROOT / ".claude" / "hooks"))
 import agency_core  # noqa: E402
 import guard  # noqa: E402
 
-AGENTS = """agency-manager business-researcher lead-qualifier outreach-specialist business-analyst proposal-specialist
-ui-ux-designer solution-architect frontend-developer backend-developer qa-engineer devops-engineer client-success""".split()
-SKILLS = """discover-clients research-business qualify-leads prepare-outreach client-discovery write-brd-srs prepare-proposal
-design-application plan-architecture develop-application review-code test-application prepare-deployment maintain-application
-client-handover""".split()
-SECTIONS = ["Purpose", "When to use", "Required inputs", "Steps", "Expected outputs", "Quality checks", "Escalate when"]
-FOLDERS = """business/leads business/clients business/outreach business/proposals business/approvals projects templates reports logs""".split()
-TEMPLATES = """lead-record.json client-profile.md outreach-draft.md discovery-questionnaire.md brd.md srs.md architecture.md proposal.md
-project-plan.md test-report.md deployment-checklist.md handover.md maintenance-report.md""".split()
+AGENTS = """agency-manager market-researcher lead-sales-agent client-business-analyst proposal-commercial-manager
+solution-architect software-engineering-agent quality-devops-client-success""".split()
+SKILLS = """discover-business-opportunities research-prospects qualify-leads prepare-outreach manage-client-responses
+conduct-client-discovery prepare-brd-srs prepare-project-estimates create-client-proposals design-software-architecture
+design-database-and-apis develop-software review-code test-software prepare-deployment manage-change-requests
+prepare-client-handover manage-maintenance""".split()
+SECTIONS = ["Purpose", "Trigger conditions", "Inputs", "Execution procedure", "Expected outputs", "Quality checks",
+            "Approval requirements", "Failure and escalation"]
+FOLDERS = """business/leads business/clients business/outreach business/proposals business/approvals business/commercial
+projects/active projects/completed projects/archived templates reports/daily reports/weekly reports/sales reports/delivery
+logs/agent-activity logs/approvals logs/errors""".split()
+TEMPLATES = """lead-record.md lead-record.json lead-score.json estimate.json client-profile.md outreach-draft.md discovery-questionnaire.md brd.md srs.md architecture.md data-and-api.md
+proposal-india.md proposal-international.md
+project-plan.md test-plan.md test-report.md deployment-checklist.md handover.md maintenance-report.md""".split()
 
 errors: list[str] = []
 
@@ -64,9 +69,10 @@ def main() -> int:
         check(set(skills) <= set(SKILLS), f"agent {name}: unknown skill")
         if name != "agency-manager":
             check(tools, f"agent {name}: needs a tool list, or it inherits every connector")
-            check("Agent" not in tools and not any(t.startswith("mcp__") for t in tools), f"agent {name}: may not delegate or use connectors")
+            check(("Agent" in tools) == (name == "software-engineering-agent"), f"agent {name}: only the engineer may start helpers")
+            check(not any(t.startswith("mcp__") for t in tools), f"agent {name}: may not use connectors")
             check(name in guard.WRITE_SCOPE, f"agent {name}: no write scope in guard.py")
-    check(not {"Bash", "PowerShell"} & set(items(front_matter(agent_files["business-researcher"])[0]["tools"])), "the researcher must not have a shell")
+    check(not {"Bash", "PowerShell"} & set(items(front_matter(agent_files["market-researcher"])[0]["tools"])), "the researcher must not have a shell")
     check(used_skills == set(SKILLS), f"skills no agent uses: {set(SKILLS) - used_skills}")
 
     for name, path in skill_files.items():
@@ -76,7 +82,7 @@ def main() -> int:
         check(headings == SECTIONS, f"skill {name}: sections are {headings}")
 
     stages = json.loads((ROOT / "config/workflow.json").read_text(encoding="utf-8"))["stages"]
-    check([s["stage"] for s in stages] == list(range(1, 13)), "workflow must have stages 1 to 12")
+    check([s["stage"] for s in stages] == list(range(1, 12)), "workflow must have stages 1 to 11")
     guide = (ROOT / "docs/workflow.md").read_text(encoding="utf-8")
     for s in stages:
         check(all(s.get(k) is not None for k in ("title", "owner", "inputs", "outputs", "approvals")), f"stage {s['stage']}: incomplete")
@@ -109,11 +115,20 @@ def main() -> int:
         for ref in re.findall(r"`((?:templates|config|scripts|docs|tests|examples)/[\w./-]+\.\w+)`", text):
             if ref.startswith("docs/") and path.parent.parent.name == "skills" or ref == "config/agency.json":
                 continue  # in a skill, docs/ means the client project's own docs folder
-            if ref in {"docs/architecture.md", "docs/design.md", "docs/project-plan.md", "docs/traceability.md", "docs/test-evidence.txt"}:
+            if ref in {"docs/architecture.md", "docs/design.md", "docs/project-plan.md", "docs/traceability.md", "docs/test-evidence.txt", "docs/openapi.yaml"}:
                 continue
             check((ROOT / ref).exists(), f"{path.relative_to(ROOT)} mentions missing {ref}")
         for kind in re.findall(r"--type (\w+)", text):
             check(kind in agency_core.APPROVAL_TYPES, f"{path.relative_to(ROOT)} uses unknown approval type {kind}")
+
+    # Every agency.py command shown in the instructions must exist.
+    import agency
+    top = next(a for a in agency.parser()._actions if a.choices)
+    for path in docs:
+        for first, second in re.findall(r"agency\.py (\w+)(?: (\w+))?", path.read_text(encoding="utf-8")):
+            check(first in top.choices, f"{path.relative_to(ROOT)} uses unknown command {first}")
+            inner = next((a for a in top.choices[first]._actions if isinstance(a.choices, dict)), None) if first in top.choices else None
+            check(not inner or second in inner.choices, f"{path.relative_to(ROOT)} uses unknown command {first} {second}")
 
     for path in (ROOT / "examples").rglob("*.md"):
         check("FICTIONAL" in path.read_text(encoding="utf-8").upper(), f"{path.relative_to(ROOT)} is not marked fictional")

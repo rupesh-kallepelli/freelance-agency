@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.pem
+credentials/
+node_modules/
+dist/
+build/
+target/
+.gradle/
+.venv/
+__pycache__/
+coverage/
+*.log
+.idea/
+.vscode/

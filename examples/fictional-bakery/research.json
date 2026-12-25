@@ -6,31 +6,80 @@
     "website": "https://crumb-bakery.example",
     "no_website_evidence": "",
     "facts": [
-      { "statement": "The orders page asks customers to phone between 6 and 8 in the morning.", "source": "https://crumb-bakery.example/orders", "checked_on": "2026-12-25" },
-      { "statement": "The menu is a scanned PDF.", "source": "https://crumb-bakery.example/menu.pdf", "checked_on": "2026-12-25" },
-      { "statement": "The news page announces a second shop opening in March 2027.", "source": "https://crumb-bakery.example/news", "checked_on": "2026-12-25" }
+      {
+        "statement": "The orders page asks customers to phone between 6 and 8 in the morning.",
+        "source": "https://crumb-bakery.example/orders",
+        "checked_on": "2026-12-25"
+      },
+      {
+        "statement": "The menu is a scanned PDF.",
+        "source": "https://crumb-bakery.example/menu.pdf",
+        "checked_on": "2026-12-25"
+      },
+      {
+        "statement": "The news page announces a second shop opening in March 2027.",
+        "source": "https://crumb-bakery.example/news",
+        "checked_on": "2026-12-25"
+      }
     ],
-    "assumptions": ["The short phone window may cost the bakery some orders."],
-    "opportunity": "A simple pre-order page that works at any hour and replaces the PDF menu.",
+    "assumptions": [
+      "The short phone window may cost the bakery some orders."
+    ],
     "contacts": [
-      { "type": "email", "value": "hello@crumb-bakery.example", "role": "General enquiries", "source": "https://crumb-bakery.example/contact" }
+      {
+        "type": "email",
+        "value": "hello@crumb-bakery.example",
+        "role": "General enquiries",
+        "source": "https://crumb-bakery.example/contact"
+      }
     ],
-    "unknowns": ["Order volume", "Budget", "Who decides"]
+    "unknowns": [
+      "Order volume",
+      "Budget",
+      "Who decides"
+    ],
+    "country": "Sampleland",
+    "description": "Bakery with one shop.",
+    "confidence": "medium",
+    "researched_on": "2026-12-25",
+    "problem": "Pre-orders are taken only by phone for two hours a day.",
+    "proposed_solution": "A simple pre-order page that works at any hour and replaces the PDF menu."
   },
   {
     "business_name": "Example Crumb Bakery Ltd (FICTIONAL)",
     "location": "Sampleton",
     "website": "https://www.crumb-bakery.example/home",
-    "facts": [{ "statement": "Duplicate used to test the importer.", "source": "https://crumb-bakery.example", "checked_on": "2026-12-25" }],
-    "opportunity": "Duplicate",
-    "contacts": []
+    "facts": [
+      {
+        "statement": "Duplicate used to test the importer.",
+        "source": "https://crumb-bakery.example",
+        "checked_on": "2026-12-25"
+      }
+    ],
+    "contacts": [],
+    "country": "Sampleland",
+    "industry": "Bakery",
+    "description": "Bakery with one shop.",
+    "confidence": "medium",
+    "researched_on": "2026-12-25",
+    "problem": "Pre-orders are taken only by phone for two hours a day.",
+    "proposed_solution": "Duplicate"
   },
   {
     "business_name": "Unsourced Shop (FICTIONAL)",
     "location": "Sampleton",
     "website": "https://unsourced-shop.example",
-    "facts": [{ "statement": "They probably need an app." }],
-    "opportunity": "No evidence, used to test rejection",
-    "contacts": []
+    "facts": [
+      {
+        "statement": "They probably need an app."
+      }
+    ],
+    "contacts": [],
+    "country": "Sampleland",
+    "industry": "Bakery",
+    "description": "Bakery with one shop.",
+    "researched_on": "2026-12-25",
+    "problem": "Pre-orders are taken only by phone for two hours a day.",
+    "proposed_solution": "No evidence, used to test rejection"
   }
 ]

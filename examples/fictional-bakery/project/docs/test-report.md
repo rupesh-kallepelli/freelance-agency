@@ -28,7 +28,7 @@ Command and evidence: `node --test`, and a browser script. Output in docs/test-e
 | BUG-04 | Low | At 360 px with 200% text, quantity boxes run off screen | Open, accepted |
 | BUG-05 | Low | Half an emoji in a cut-off name broke the mail link | Fixed |
 
-BUG-02 to BUG-05 were found by the qa-engineer agent in a live test run.
+BUG-02 to BUG-05 were found by the quality-devops-client-success agent in a live test run.
 
 ## Recommendation
 

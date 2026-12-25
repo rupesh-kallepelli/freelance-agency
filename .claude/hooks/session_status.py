@@ -19,7 +19,8 @@ try:
     if not settings.exists():
         core.write_json(settings, core.read_json(settings.with_name("agency.example.json"), {}))
     config = core.read_json(settings, {})
-    missing = [k for k in ("agency_name", "sender_identity", "currency", "hourly_rate") if not config.get(k)]
+    missing = [k for k in ("agency_name", "sender_identity", "deposit_percent") if not config.get(k)]
+    missing += [f"rate_cards.{market}.{k}" for market, card in config.get("rate_cards", {}).items() for k, v in card.items() if v is None]
     if missing:
         print("Not configured yet in config/agency.json: " + ", ".join(missing))
 except Exception as error:

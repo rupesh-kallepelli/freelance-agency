@@ -10,14 +10,14 @@ Scope: $ARGUMENTS
 ## Purpose
 Find real problems before the client does.
 
-## When to use
-The end of stage 9, and for every later change.
+## Trigger conditions
+The end of stage 8, and for every later change.
 
-## Required inputs
+## Inputs
 - The project repository and the range to review.
 - `srs.md`, `architecture.md`, `design.md` and `traceability.md`.
 
-## Steps
+## Execution procedure
 1. Read the requirements first, then the diff, then the surrounding code.
 2. Run the tests and the application.
 3. Check correctness: edge cases, errors, duplicates, time zones, money, concurrent use.
@@ -32,10 +32,14 @@ The end of stage 9, and for every later change.
 - `docs/code-review.md` with a verdict of approved or changes needed.
 
 ## Quality checks
-- The reviewer did not write the code.
+- The reviewer did not write the code. quality-devops-client-success gives the verdict. software-engineering-agent may use this skill only to check its own work first.
 - Each finding has a location, an effect and a suggested fix.
 - No open critical or high finding remains when the verdict is approved.
 
-## Escalate when
+## Approval requirements
+None. A review never approves a release.
+
+## Failure and escalation
+Stop and tell the agency-manager when:
 - You find an exposed secret or a vulnerability in something already released.
 - The code differs from the approved architecture.

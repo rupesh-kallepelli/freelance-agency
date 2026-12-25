@@ -9,6 +9,8 @@
       "WebFetch",
       "Bash(python scripts/agency.py *)",
       "PowerShell(python scripts/agency.py *)",
+      "Bash(python scripts/report.py *)",
+      "PowerShell(python scripts/report.py *)",
       "Bash(python scripts/validate.py)",
       "PowerShell(python scripts/validate.py)",
       "Bash(git status *)",
@@ -21,6 +23,16 @@
       "PowerShell(git log *)",
       "PowerShell(git add *)",
       "PowerShell(git commit *)",
+      "Bash(mvn test *)",
+      "Bash(mvn verify *)",
+      "Bash(./mvnw test *)",
+      "Bash(./mvnw verify *)",
+      "Bash(./gradlew test *)",
+      "PowerShell(mvn test *)",
+      "PowerShell(mvn verify *)",
+      "PowerShell(./mvnw.cmd test *)",
+      "PowerShell(./mvnw.cmd verify *)",
+      "PowerShell(./gradlew.bat test *)",
       "Bash(npm test *)",
       "Bash(npm run test *)",
       "Bash(npm run lint *)",
@@ -49,10 +61,24 @@
       "Read(**/id_rsa)",
       "Read(**/id_ed25519)",
       "Edit(/business/approvals/**)",
-      "Edit(/logs/audit.jsonl)"
+      "Edit(/logs/approvals/**)"
     ]
   },
   "hooks": {
+    "SubagentStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/agent_activity.py"], "timeout": 20 }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/agent_activity.py"], "timeout": 20 }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "hooks": [
