@@ -11,7 +11,7 @@ Claude Code does not run by itself. Something must start it. No schedule can app
 
 ## Option 1: claude.ai project (used now)
 
-A scheduled task in the project starts a cloud session each day. Your computer can be off. Records are kept in the project's private files. The task has no connectors, so it cannot send email.
+A scheduled task in the project starts a cloud session each day. Your computer can be off. Records are kept in the project's private files. The routine tells the run not to use connectors. If you connect an account that can send or spend, remember that this is an instruction and not a technical block.
 
 ## Option 2: Windows Task Scheduler
 

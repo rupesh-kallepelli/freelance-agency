@@ -42,4 +42,4 @@ Lead with what needs the owner. For each decision, show the full text or key ter
 
 ## Safety in the cloud
 
-The guard hooks may not load in a cloud session. To check, look for "Agency state at" in the opening context. Without them, protection comes from this routine, from the scheduled task having no connectors such as email, and from the specialists' limited tools. That is why the run prepares and never acts.
+The guard hooks may not load in a cloud session. To check, look for "Agency state at" in the opening context. Without them, protection comes from this routine, and from the specialists' limited tools. The run may also have the connectors that the project has. Do not use any of them, or a browser or the owner's computer, unless the owner has added that use to this file. That is why the run prepares and never acts.
